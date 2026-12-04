@@ -1,0 +1,35 @@
+{
+  "_catatan": "TODO: semua angka di file ini adalah placeholder. Ganti dengan tarif usaha Anda. File ini dibaca oleh halaman (tabel harga) dan oleh Worker (perhitungan resmi).",
+  "mata_uang": "IDR",
+  "ukuran": {
+    "kecil": {
+      "label": "Kecil",
+      "keterangan": "1 dus/koper",
+      "harga_dasar": 50000
+    },
+    "sedang": {
+      "label": "Sedang",
+      "keterangan": "Setengah bak",
+      "harga_dasar": 150000
+    },
+    "besar": {
+      "label": "Besar",
+      "keterangan": "Bak penuh",
+      "harga_dasar": 250000
+    }
+  },
+  "jarak": {
+    "batas_minimum_km": 5,
+    "tarif_per_km": 5000
+  },
+  "tenaga_angkut": {
+    "tarif_per_orang": 50000,
+    "maksimal_orang": 4
+  },
+  "lantai_tanpa_lift": {
+    "tarif_per_lantai": 20000,
+    "maksimal_lantai": 10
+  },
+  "bayar_muka_persen": 50,
+  "pembulatan_bayar_muka": 1000
+}

@@ -1,0 +1,21 @@
+{
+  "_catatan": "RAHASIA ADMIN. File ini tidak ada di folder public/ sehingga tidak bisa diakses pelanggan. TODO: ganti daftar mitra dan persentase bagi hasil.",
+  "bagi_hasil_default": {
+    "mitra_persen": 70,
+    "pemilik_persen": 30
+  },
+  "mitra": [
+    {
+      "id": "M01",
+      "nama": "TODO Mitra Pemilik Mobil 1",
+      "whatsapp": "6281200000001",
+      "mitra_persen": 70
+    },
+    {
+      "id": "M02",
+      "nama": "TODO Mitra Pemilik Mobil 2",
+      "whatsapp": "6281200000002",
+      "mitra_persen": 70
+    }
+  ]
+}
