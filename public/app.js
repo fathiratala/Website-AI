@@ -8,7 +8,7 @@ const tombolBayar = $('#tombol-bayar');
 const pesanForm = $('#pesan-form');
 
 let harga = null;
-let usaha = { nama_usaha: 'Angkut Kos Semarang', whatsapp: '' };
+let usaha = { nama_usaha: 'Angkutinaja', whatsapp: '' };
 let penawaranTerakhir = null; // hasil /api/quote yang sedang ditampilkan
 let nomorPermintaan = 0; // abaikan jawaban quote yang sudah usang
 let pesananAktif = null; // ringkasan dari /api/checkout
