@@ -1,0 +1,15 @@
+# Rahasia - jangan pernah di-commit
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Dependensi & build
+node_modules/
+.wrangler/
+dist/
+
+# Sistem
+.DS_Store
+Thumbs.db
