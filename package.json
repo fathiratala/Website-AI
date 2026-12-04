@@ -1,0 +1,15 @@
+{
+  "name": "angkut-kos-semarang",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Website pemesanan jasa angkut pindahan kos di Semarang (Cloudflare Workers + Midtrans Snap)",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

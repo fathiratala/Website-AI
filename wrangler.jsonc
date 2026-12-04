@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "angkut-kos-semarang",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-01",
+  // File statis dari public/ dilayani langsung. Path yang tidak ada di public/ (misalnya /api/...) masuk ke Worker.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+  // Nilai tidak rahasia. Secret (MIDTRANS_SERVER_KEY, MIDTRANS_CLIENT_KEY, ADMIN_TOKEN)
+  // diisi lewat .dev.vars (lokal) dan `wrangler secret put` (production).
+  "vars": {
+    "MIDTRANS_IS_PRODUCTION": "false"
+  }
+}
