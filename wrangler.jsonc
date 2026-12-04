@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "angkut-kos-semarang",
+  "name": "angkutinaja",
   "main": "worker/index.js",
   "compatibility_date": "2025-09-01",
   // File statis dari public/ dilayani langsung. Path yang tidak ada di public/ (misalnya /api/...) masuk ke Worker.

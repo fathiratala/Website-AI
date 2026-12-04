@@ -1,5 +1,5 @@
 {
-  "name": "angkut-kos-semarang",
+  "name": "angkutinaja",
   "version": "0.1.0",
   "private": true,
   "description": "Website pemesanan jasa angkut pindahan kos di Semarang (Cloudflare Workers + Midtrans Snap)",
