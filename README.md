@@ -1,4 +1,4 @@
-# Angkut Kos Semarang
+# Angkutinaja
 
 Website satu halaman untuk memesan jasa angkut pindahan kos di Semarang: harga transparan, dihitung otomatis, dan bayar muka lewat Midtrans Snap (QRIS, virtual account, e-wallet). Tanpa login.
 
