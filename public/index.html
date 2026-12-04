@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angkut Kos Semarang – Jasa Angkut Pindahan Kos</title>
+  <meta name="description" content="Jasa angkut pindahan kos di Semarang dengan mobil bak dan tenaga angkut. Harga transparan, pesan dan bayar muka online.">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="lewati" href="#pesan">Langsung ke form pesan</a>
+
+  <header class="kepala">
+    <div class="wadah kepala__isi">
+      <!-- TODO: nama usaha diambil dari data/usaha.json -->
+      <a class="merek" href="#beranda" data-usaha="nama">Angkut Kos Semarang</a>
+      <nav aria-label="Navigasi utama">
+        <ul class="nav">
+          <li><a href="#harga">Harga</a></li>
+          <li><a href="#cara-pesan">Cara Pesan</a></li>
+          <li><a href="#pesan">Form Pesan</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="beranda" class="pembuka" aria-labelledby="judul-utama">
+      <div class="wadah">
+        <h1 id="judul-utama">Pindahan kos di Semarang, harga jelas sebelum bayar</h1>
+        <p>Mobil bak + tenaga angkut. Isi alamat, pilih ukuran barang, lihat totalnya, lalu bayar muka. Tanpa daftar akun.</p>
+        <a class="tombol tombol--utama" href="#pesan">Pesan Sekarang</a>
+      </div>
+    </section>
+
+    <section id="harga" class="bagian" aria-labelledby="judul-harga">
+      <div class="wadah">
+        <h2 id="judul-harga">Harga</h2>
+        <p>Harga per trip = harga dasar ukuran + biaya jarak + tenaga angkut (opsional) + lantai tanpa lift (opsional).</p>
+        <div class="tabel-gulir">
+          <table class="tabel">
+            <caption>Harga dasar per ukuran barang</caption>
+            <thead>
+              <tr><th scope="col">Ukuran</th><th scope="col">Contoh muatan</th><th scope="col">Harga dasar</th></tr>
+            </thead>
+            <tbody id="tabel-ukuran">
+              <tr><td colspan="3">Memuat harga…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="daftar-biaya" id="daftar-biaya">
+          <li>Memuat biaya tambahan…</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="cara-pesan" class="bagian bagian--abu" aria-labelledby="judul-cara">
+      <div class="wadah">
+        <h2 id="judul-cara">Cara Pesan</h2>
+        <ol class="langkah">
+          <li><strong>Isi form.</strong> Alamat asal dan tujuan (sebutkan kecamatan), jadwal, dan ukuran barang.</li>
+          <li><strong>Cek harga.</strong> Total, bayar muka, dan sisa pelunasan langsung tampil.</li>
+          <li><strong>Bayar muka.</strong> Pilih QRIS, virtual account, atau e-wallet. Sisa dibayar saat barang sampai.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="pesan" class="bagian" aria-labelledby="judul-pesan">
+      <div class="wadah wadah--sempit">
+        <h2 id="judul-pesan">Form Pesan</h2>
+
+        <form id="form-pesan" class="form" novalidate>
+          <fieldset>
+            <legend>Data kamu</legend>
+            <div class="kolom">
+              <p class="isian">
+                <label for="nama">Nama</label>
+                <input id="nama" name="nama" type="text" autocomplete="name" required minlength="2" maxlength="60">
+              </p>
+              <p class="isian">
+                <label for="whatsapp">Nomor WhatsApp</label>
+                <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="08xxxxxxxxxx" pattern="(\+?62|0)8[0-9\s\-]{7,15}">
+              </p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Alamat</legend>
+            <p class="isian">
+              <label for="asal">Alamat asal</label>
+              <textarea id="asal" name="asal" rows="2" required minlength="10" maxlength="250" placeholder="Contoh: Kos Melati, Jl. Banjarsari No. 5, Tembalang"></textarea>
+            </p>
+            <p class="isian">
+              <label for="tujuan">Alamat tujuan</label>
+              <textarea id="tujuan" name="tujuan" rows="2" required minlength="10" maxlength="250" placeholder="Contoh: Jl. Ngesrep Barat No. 10, Banyumanik"></textarea>
+            </p>
+            <p class="petunjuk">Sebutkan nama kecamatan atau kelurahan supaya jarak bisa diestimasi.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Jadwal dan barang</legend>
+            <div class="kolom">
+              <p class="isian">
+                <label for="tanggal">Tanggal angkut</label>
+                <input id="tanggal" name="tanggal" type="date" required>
+              </p>
+              <p class="isian">
+                <label for="jam">Jam angkut</label>
+                <input id="jam" name="jam" type="time" required>
+              </p>
+            </div>
+
+            <div class="isian" role="radiogroup" aria-labelledby="label-ukuran">
+              <p id="label-ukuran" class="label">Ukuran barang</p>
+              <div class="pilihan" id="pilihan-ukuran">
+                <!-- Diisi dari data/harga.json -->
+              </div>
+            </div>
+
+            <div class="kolom">
+              <p class="isian">
+                <label for="tenaga">Tenaga angkut</label>
+                <select id="tenaga" name="tenaga">
+                  <option value="0">Tanpa tenaga angkut</option>
+                </select>
+              </p>
+              <p class="isian">
+                <label for="lantai">Lantai tanpa lift</label>
+                <select id="lantai" name="lantai">
+                  <option value="0">Tidak ada / lantai dasar</option>
+                </select>
+              </p>
+            </div>
+
+            <p class="isian">
+              <label for="catatan">Catatan <span class="opsional">(opsional)</span></label>
+              <textarea id="catatan" name="catatan" rows="2" maxlength="300" placeholder="Contoh: ada kasur dan lemari kecil, gang sempit"></textarea>
+            </p>
+          </fieldset>
+
+          <section class="ringkasan" aria-labelledby="judul-ringkasan" aria-live="polite">
+            <h3 id="judul-ringkasan">Rincian harga</h3>
+            <p id="info-jarak" class="petunjuk">Isi alamat asal, tujuan, dan ukuran barang untuk melihat harga.</p>
+            <button type="button" id="tombol-estimasi" class="tombol tombol--garis">Estimasi jarak &amp; harga</button>
+            <ul id="rincian" class="rincian"></ul>
+            <dl class="total">
+              <div><dt>Total harga</dt><dd id="nilai-total">–</dd></div>
+              <div class="total__muka"><dt>Bayar muka sekarang <span id="persen-muka"></span></dt><dd id="nilai-muka">–</dd></div>
+              <div><dt>Sisa, dibayar saat barang sampai</dt><dd id="nilai-sisa">–</dd></div>
+            </dl>
+          </section>
+
+          <p id="pesan-form" class="pesan" role="alert" hidden></p>
+
+          <button type="submit" id="tombol-bayar" class="tombol tombol--utama tombol--penuh" disabled>Bayar Muka</button>
+          <p class="petunjuk">Pembayaran diproses Midtrans: QRIS, virtual account, dan e-wallet.</p>
+        </form>
+
+        <section id="hasil" class="hasil" aria-labelledby="judul-hasil" hidden tabindex="-1">
+          <h3 id="judul-hasil">Bayar muka berhasil</h3>
+          <p>Kode pesanan kamu:</p>
+          <p class="kode" id="kode-pesanan"></p>
+          <dl class="detail" id="detail-pesanan"></dl>
+          <p>Kirim detail pesanan ke WhatsApp kami supaya jadwal dan mobil segera dikonfirmasi.</p>
+          <a id="tombol-wa" class="tombol tombol--wa tombol--penuh" href="#" target="_blank" rel="noopener">Kirim ke WhatsApp</a>
+          <button type="button" id="tombol-baru" class="tombol tombol--garis tombol--penuh">Buat pesanan baru</button>
+        </section>
+      </div>
+    </section>
+
+    <section id="faq" class="bagian bagian--abu" aria-labelledby="judul-faq">
+      <div class="wadah wadah--sempit">
+        <h2 id="judul-faq">FAQ</h2>
+        <details>
+          <summary>Kenapa harus bayar muka?</summary>
+          <p>Bayar muka mengunci jadwal dan mobil untuk kamu. Sisanya dibayar langsung ke tim kami saat barang sudah sampai.</p>
+        </details>
+        <details>
+          <summary>Jaraknya dihitung dari mana?</summary>
+          <p>Jarak diestimasi otomatis dari kecamatan alamat asal dan tujuan. Kalau alamat tidak dikenali, tambahkan nama kecamatan atau kelurahan.</p>
+        </details>
+        <details>
+          <summary>Metode pembayaran apa saja?</summary>
+          <p>QRIS, virtual account bank, dan e-wallet. Semua tampil otomatis di jendela pembayaran Midtrans.</p>
+        </details>
+        <details>
+          <summary>Bagaimana kalau mau ganti jadwal atau batal?</summary>
+          <!-- TODO: tulis kebijakan ganti jadwal dan pembatalan -->
+          <p>Hubungi kami lewat WhatsApp secepatnya dengan menyebutkan kode pesanan. Kebijakan pengembalian bayar muka: TODO.</p>
+        </details>
+        <details>
+          <summary>Apakah perlu membuat akun?</summary>
+          <p>Tidak. Cukup isi form dan bayar muka. Simpan kode pesanan untuk konfirmasi.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontak" class="kaki">
+    <div class="wadah">
+      <h2>Kontak</h2>
+      <p><span data-usaha="nama">Angkut Kos Semarang</span> · <span data-usaha="jam">Setiap hari, 07.00–21.00 WIB</span></p>
+      <!-- TODO: nomor WhatsApp diambil dari data/usaha.json -->
+      <p><a id="link-wa-kaki" class="tombol tombol--wa" href="https://wa.me/6281200000000" target="_blank" rel="noopener">Chat WhatsApp</a></p>
+      <p class="kecil">Melayani area Kota Semarang.</p>
+    </div>
+  </footer>
+</body>
+</html>
